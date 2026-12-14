@@ -29,7 +29,7 @@ ML-02-Clustering/
 
 | ขั้นตอน | ค่าที่ใช้ |
 | --- | --- |
-| ไฟล์นำเข้า | `EEG-dataset/features_raw.csv` |
+| ไฟล์นำเข้า | [`features_raw.csv` — ดาวน์โหลดจาก Kaggle](https://www.kaggle.com/datasets/samnikolas/eeg-dataset) 
 | รูปร่างข้อมูลที่ตรวจพบ | 8,064 ตัวอย่างเวลา × 32 ช่องสัญญาณ |
 | Sampling rate | 128 Hz (อิงรูปแบบ DEAP-derived; ควรตรวจสอบเมื่อเปลี่ยนไฟล์) |
 | Baseline | ตัด 3 วินาทีแรก (384 ตัวอย่าง) |
