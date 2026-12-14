@@ -5,7 +5,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-STEPS = ("src/eeg_clustering.py", "src/plot_results.py")
+STEPS = ("k_mean.py", "src/plot_results.py")
 
 
 def main() -> None:
