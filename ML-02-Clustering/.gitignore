@@ -1,0 +1,21 @@
+# Do not publish raw/derived Bonn dataset files from the teaching project.
+bonn_tmp/
+EEG-Dataset/
+bonn.zip
+results/
+figures/
+evaluation.py
+k_mean.py
+load_data.py
+preprocess.py
+tune_kmean.py
+
+# Kaggle dataset is excluded because Kaggle metadata lists the license as Unknown.
+data/raw/*
+!data/raw/.gitkeep
+outputs/
+
+__pycache__/
+*.py[cod]
+.venv/
+
