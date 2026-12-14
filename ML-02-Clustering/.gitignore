@@ -1,0 +1,24 @@
+# Legacy Bonn dataset and scripts from the instructor example
+bonn_tmp/
+EEG-Dataset/
+bonn.zip
+results/
+evaluation.py
+k_mean.py
+load_data.py
+preprocess.py
+tune_kmean.py
+
+# Kaggle source data has unknown redistribution terms
+data/raw/*
+!data/raw/.gitkeep
+
+# Generated analysis and local plot files
+outputs/
+figures/*
+!figures/kaggle/
+
+__pycache__/
+*.py[cod]
+.venv/
+
