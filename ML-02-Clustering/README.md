@@ -89,11 +89,11 @@ kaggle datasets download -d samnikolas/eeg-dataset -p data/raw --unzip
 
 **Elbow และ Silhouette**
 
-![Inertia และ Silhouette สำหรับ k ตั้งแต่ 2 ถึง 8](figures/kaggle/3_elbow.png)
+![Inertia และ Silhouette สำหรับ k ตั้งแต่ 2 ถึง 8](figures/kaggle/2_elbow.png)
 
 **PCA แสดงผล K-Means**
 
-![PCA เทียบการจัดกลุ่มที่ k เท่ากับ 2 และ 3](figures/kaggle/4_cluster_pca.png)
+![PCA เทียบการจัดกลุ่มที่ k เท่ากับ 2 และ 3](figures/kaggle/3_cluster_pca.png)
 
 ## ผลจากไฟล์ Kaggle ที่ใช้ทดลอง
 
