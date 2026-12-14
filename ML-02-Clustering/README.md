@@ -85,9 +85,7 @@ kaggle datasets download -d samnikolas/eeg-dataset -p data/raw --unzip
 
 ![สัญญาณจาก 4 ช่องใน epoch แรกหลังตัด baseline](figures/kaggle/1_raw_signal.png)
 
-**การกระจายคุณลักษณะแยกตาม cluster**
 
-![Boxplot ของกำลังสัมพัทธ์ 5 ย่านความถี่](figures/kaggle/2_feature_boxplot.png)
 
 **Elbow และ Silhouette**
 
