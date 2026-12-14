@@ -116,3 +116,11 @@ py -m venv .venv
 - Silhouette และ Davies-Bouldin วัดรูปทรง/การแยกของกลุ่มเท่านั้น
 - ชุดข้อมูล Kaggle ที่ใช้หลักไม่มี label จึงไม่สามารถวัดความตรงกับอารมณ์หรือพฤติกรรมจริงได้
 - ขั้นตอนกรองและคัด artifact เป็นค่าตั้งต้นเพื่อการศึกษา ไม่ใช่คำแนะนำทางคลินิก
+## References
+
+- Project Structure reference: 
+<https://github.com/aproot-en/Machine-Learning/tree/main/ML-02-Clustering>
+- Sam Nikolas. *EEG Dataset*. Kaggle.  
+<https://www.kaggle.com/datasets/samnikolas/eeg-dataset>
+- DEAP: A Database for Emotion Analysis using Physiological Signals.  
+<https://www.eecs.qmul.ac.uk/mmv/datasets/deap/>
