@@ -1,4 +1,4 @@
-"""Teacher-style K-Means step entry point for the Kaggle EEG pipeline."""
+""the Kaggle EEG pipeline."""
 
 from src.eeg_clustering import main
 
