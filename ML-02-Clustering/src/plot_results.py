@@ -13,7 +13,6 @@ from sklearn.preprocessing import StandardScaler
 
 from eeg_clustering import load_kaggle_csv
 
-BANDS = ("delta", "theta", "alpha", "beta", "gamma")
 COLORS = ("tab:blue", "tab:orange", "tab:green", "tab:red", "tab:purple", "tab:brown", "tab:pink", "tab:gray")
 
 
@@ -51,29 +50,6 @@ def save_raw_signal(raw_path: Path, output_dir: Path, sfreq: float, baseline_sec
     plt.close(fig)
 
 
-def save_feature_boxplot(x: np.ndarray, labels: np.ndarray, columns: list[str], output_dir: Path) -> None:
-    # Average log-relative band power over electrodes for each epoch.
-    data = {}
-    for band in BANDS:
-        indices = [i for i, name in enumerate(columns) if name.endswith("_" + band)]
-        if indices:
-            data[band] = x[:, indices].mean(axis=1)
-    fig, axes = plt.subplots(2, 3, figsize=(13, 7))
-    for ax, (band, values) in zip(axes.flat, data.items()):
-        groups = [values[labels == c] for c in sorted(np.unique(labels))]
-        cluster_names = [f"Cluster {c}" for c in sorted(np.unique(labels))]
-        ax.boxplot(groups, tick_labels=cluster_names)
-        ax.set_title(f"Mean log relative {band} power")
-        ax.set_ylabel("Log relative power")
-        ax.tick_params(axis="x", labelrotation=20)
-        ax.grid(axis="y", alpha=0.25)
-    axes.flat[-1].axis("off")
-    fig.suptitle("EEG feature distributions by K-Means cluster (k=3)")
-    fig.tight_layout()
-    fig.savefig(output_dir / "2_feature_boxplot.png", dpi=150, bbox_inches="tight")
-    plt.close(fig)
-
-
 def save_elbow(x: np.ndarray, output_dir: Path) -> dict[int, tuple[float, float]]:
     scaled = StandardScaler().fit_transform(x)
     max_k = min(8, len(x) - 1)
@@ -100,7 +76,7 @@ def save_elbow(x: np.ndarray, output_dir: Path) -> dict[int, tuple[float, float]
     left.set_title("K-Means model selection on Kaggle EEG sample")
     left.legend(line1 + line2, [line.get_label() for line in line1 + line2], loc="best")
     fig.tight_layout()
-    fig.savefig(output_dir / "3_elbow.png", dpi=150, bbox_inches="tight")
+    fig.savefig(output_dir / "2_elbow.png", dpi=150, bbox_inches="tight")
     plt.close(fig)
     return scores
 
@@ -124,7 +100,7 @@ def save_cluster_pca(x: np.ndarray, epoch_ids: np.ndarray, output_dir: Path) -> 
         ax.grid(True, alpha=0.25)
     fig.suptitle("PCA projection colored by K-Means cluster")
     fig.tight_layout()
-    fig.savefig(output_dir / "4_cluster_pca.png", dpi=150, bbox_inches="tight")
+    fig.savefig(output_dir / "3_cluster_pca.png", dpi=150, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -138,12 +114,11 @@ def main() -> None:
     parser.add_argument("--window-seconds", type=float, default=4.0)
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=True)
-    x, epoch_ids, clusters, columns = load_feature_output(args.features)
+    x, epoch_ids, _, _ = load_feature_output(args.features)
     save_raw_signal(args.input, args.output, args.sfreq, args.baseline_seconds, args.window_seconds)
-    save_feature_boxplot(x, clusters, columns, args.output)
     scores = save_elbow(x, args.output)
     save_cluster_pca(x, epoch_ids, args.output)
-    print(f"Saved 4 figures to {args.output}; best silhouette among tested k: {max(scores, key=lambda k: scores[k][1])}")
+    print(f"Saved 3 figures to {args.output}; best silhouette among tested k: {max(scores, key=lambda k: scores[k][1])}")
 
 
 if __name__ == "__main__":
