@@ -1,3 +1,4 @@
+# ML-02-Clustering
 # การจัดกลุ่มสัญญาณ EEG ด้วย K-Means
 
 โครงงานนี้นำสัญญาณ EEG จาก [EEG Dataset บน Kaggle](https://www.kaggle.com/datasets/samnikolas/eeg-dataset) มาสกัดคุณลักษณะย่านความถี่และจัดกลุ่มด้วย K-Means โดยใช้ PCA แสดงผลเป็นกราฟ 2 มิติ
