@@ -1,4 +1,4 @@
-""the Kaggle EEG pipeline."""
+
 
 from src.eeg_clustering import main
 
