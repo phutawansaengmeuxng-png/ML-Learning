@@ -40,6 +40,8 @@ ML-02-Clustering/
 
 ไฟล์สคริปต์และข้อมูล Bonn จากโปรเจกต์ตัวอย่างเดิมยังอยู่ในเครื่อง แต่ถูกยกเว้นจาก Git ด้วย `.gitignore` และไม่ได้ใช้ใน pipeline ของ Kaggle นี้.
 
+`k_mean.py` เป็น entry point แยกตามโครงสร้างของอาจารย์ ส่วนการทำงานหลักอยู่ใน `src/eeg_clustering.py` เพื่อไม่ทำสำเนาโค้ด K-Means.
+
 ## ติดตั้งและดาวน์โหลดข้อมูล
 
 เปิด PowerShell ที่โฟลเดอร์โปรเจกต์ แล้วติดตั้งแพ็กเกจ:
@@ -65,10 +67,10 @@ kaggle datasets download -d samnikolas/eeg-dataset -p data/raw --unzip
 .\.venv\Scripts\python.exe k_cluster_run.py
 ```
 
-หากต้องการสร้างผล clustering โดยยังไม่สร้างกราฟ:
+หากต้องการรันเฉพาะขั้นตอนจัดกลุ่ม K-Means โดยยังไม่สร้างกราฟ:
 
 ```powershell
-.\.venv\Scripts\python.exe src/eeg_clustering.py
+.\.venv\Scripts\python.exe k_mean.py
 ```
 
 สร้างกราฟจากผลวิเคราะห์ที่มีอยู่:
@@ -77,7 +79,7 @@ kaggle datasets download -d samnikolas/eeg-dataset -p data/raw --unzip
 .\.venv\Scripts\python.exe src/plot_results.py
 ```
 
-สคริปต์กราฟจะบันทึกภาพ 4 รูปใน `figures/kaggle/`: `1_raw_signal.png`, `2_feature_boxplot.png`, `3_elbow.png` และ `4_cluster_pca.png`.
+สคริปต์กราฟจะบันทึกภาพ 3 รูปใน `figures/kaggle/`: `1_raw_signal.png`, `2_elbow.png` และ `3_cluster_pca.png`.
 
 ### ภาพผลการวิเคราะห์
 
