@@ -1,24 +1,16 @@
 # Legacy Bonn dataset and scripts from the instructor example
 bonn_tmp/
-EEG-Dataset/
 bonn.zip
-results/
-evaluation.py
-k_mean.py
-load_data.py
-preprocess.py
-tune_kmean.py
+# Do not commit legacy Bonn archives or temporary downloads
 
 # Kaggle source data has unknown redistribution terms
-data/raw/*
-!data/raw/.gitkeep
+EEG-dataset/*
+!EEG-dataset/.gitkeep
 
 # Generated analysis and local plot files
-outputs/
-figures/*
-!figures/kaggle/
+results/*
+!results/.gitkeep
 
 __pycache__/
 *.py[cod]
 .venv/
-

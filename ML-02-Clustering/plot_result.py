@@ -11,7 +11,7 @@ from sklearn.decomposition import PCA
 from sklearn.metrics import davies_bouldin_score, silhouette_score
 from sklearn.preprocessing import StandardScaler
 
-from eeg_clustering import load_kaggle_csv
+from load_data import load_kaggle_csv
 
 COLORS = ("tab:blue", "tab:orange", "tab:green", "tab:red", "tab:purple", "tab:brown", "tab:pink", "tab:gray")
 
@@ -23,7 +23,7 @@ def load_feature_output(path: Path) -> tuple[np.ndarray, np.ndarray, np.ndarray,
         fields = reader.fieldnames or []
     feature_columns = [name for name in fields if name not in {"epoch_index", "cluster"}]
     if not rows or not feature_columns:
-        raise ValueError(f"No feature rows found in {path}. Run eeg_clustering.py first.")
+        raise ValueError(f"No feature rows found in {path}. Run k_mean.py first.")
     x = np.asarray([[float(row[name]) for name in feature_columns] for row in rows])
     epoch_ids = np.asarray([int(float(row["epoch_index"])) for row in rows])
     labels = np.asarray([int(float(row["cluster"])) for row in rows])
@@ -60,10 +60,6 @@ def save_elbow(x: np.ndarray, output_dir: Path) -> dict[int, tuple[float, float]
         model = KMeans(n_clusters=k, random_state=7, n_init=20).fit(scaled)
         silhouette = float(silhouette_score(scaled, model.labels_))
         scores[k] = (float(model.inertia_), silhouette)
-    with (output_dir / "elbow_result.csv").open("w", newline="", encoding="utf-8") as stream:
-        writer = csv.writer(stream)
-        writer.writerow(("k", "inertia", "silhouette"))
-        writer.writerows((k, *scores[k]) for k in scores)
     fig, left = plt.subplots(figsize=(8, 5))
     ks = list(scores)
     line1 = left.plot(ks, [scores[k][0] for k in ks], "o-", color="tab:blue", label="Inertia (WCSS)")
@@ -106,9 +102,9 @@ def save_cluster_pca(x: np.ndarray, epoch_ids: np.ndarray, output_dir: Path) -> 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, default=Path("data/raw/features_raw.csv"))
-    parser.add_argument("--features", type=Path, default=Path("outputs/bandpower_features.csv"))
-    parser.add_argument("--output", type=Path, default=Path("figures/kaggle"))
+    parser.add_argument("--input", type=Path, default=Path("EEG-dataset/features_raw.csv"))
+    parser.add_argument("--features", type=Path, default=Path("results/bandpower_features.csv"))
+    parser.add_argument("--output", type=Path, default=Path("figures"))
     parser.add_argument("--sfreq", type=float, default=128.0)
     parser.add_argument("--baseline-seconds", type=float, default=3.0)
     parser.add_argument("--window-seconds", type=float, default=4.0)
@@ -123,4 +119,3 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
-
