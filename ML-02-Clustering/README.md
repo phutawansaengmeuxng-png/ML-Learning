@@ -3,7 +3,7 @@
 
 โครงงานนี้นำสัญญาณ EEG จาก [EEG Dataset บน Kaggle](https://www.kaggle.com/datasets/samnikolas/eeg-dataset) มาสกัดคุณลักษณะย่านความถี่และจัดกลุ่มด้วย K-Means โดยใช้ PCA แสดงผลเป็นกราฟ 2 มิติ
 
-> ชุดข้อมูลที่ใช้ทดลองหลักไม่มี label อารมณ์/พฤติกรรม, participant ID หรือ trial ID จึงเป็นการจัดกลุ่มแบบไม่มีผู้สอน (unsupervised) ไม่สามารถยืนยันว่า cluster คืออารมณ์หรือพฤติกรรมใด และไม่สามารถคำนวณ ARI, NMI หรือ purity ได้ ไฟล์ดิบไม่รวมใน GitHub เนื่องจากเงื่อนไขสิทธิ์ของไฟล์บน Kaggle ระบุเป็น Unknown
+
 
 ## โครงสร้างโปรเจกต์
 
