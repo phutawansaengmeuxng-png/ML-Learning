@@ -52,7 +52,7 @@ ML-03-Classification/
 
 ## การเรียนรู้และการประเมิน
 
-โมเดลพื้นฐานใช้ `DecisionTreeClassifier` ด้วยค่าเริ่มต้นและ `random_state=42` จากนั้น `fine_tune.py` ทดลอง criterion, max depth และ min samples per leaf รวม 18 ชุดพารามิเตอร์ ใช้ `TimeSeriesSplit` 3 รอบและเลือกจาก Macro F1 ของชุดตรวจสอบ
+โมเดลพื้นฐานใช้ `DecisionTreeClassifier` ด้วยค่าเริ่มต้นและ `random_state=42` จากนั้น [fine_tune.py](fine_tune.py) ทดลอง criterion, max depth และ min samples per leaf รวม 18 ชุดพารามิเตอร์ ใช้ `TimeSeriesSplit` 3 รอบและเลือกจาก Macro F1 ของชุดตรวจสอบ
 
 ประเมินทั้งสองโมเดลบนช่วงเวลาที่กันไว้ด้วย Accuracy, Balanced Accuracy, Precision, Recall และ F1 แบบ macro พร้อม confusion matrix และกราฟเปรียบเทียบ
 
@@ -92,13 +92,13 @@ py -m venv .venv
 
 ### รูปแบบการใช้ไฟฟ้าตามชั่วโมง
 
-กราฟค่าเฉลี่ยกำลังไฟฟ้าแต่ละชั่วโมงจาก `plot_data.py`
+กราฟค่าเฉลี่ยกำลังไฟฟ้าแต่ละชั่วโมงจาก [plot_data.py](plot_data.py)
 
 ![กำลังไฟฟ้าเฉลี่ยตามชั่วโมง](result_plot/02_hour_profile.png)
 
 ### เปรียบเทียบคะแนนรายคลาส
 
-กราฟจาก `dt_test.py` แสดงคะแนนรวมและ Precision, Recall, F1 ของ Low, Medium และ High บนชุดทดสอบตามเวลา
+กราฟจาก [dt_test.py](dt_test.py) แสดงคะแนนรวมและ Precision, Recall, F1 ของ Low, Medium และ High บนชุดทดสอบตามเวลา
 
 ![คะแนนรวมและรายคลาสของ Baseline และ Tuned](result_plot/06_class_metrics.png)
 
@@ -110,7 +110,7 @@ py -m venv .venv
 
 ### ผลการเลือกพารามิเตอร์
 
-กราฟจาก `fine_tune.py` แสดงชุดพารามิเตอร์ที่ได้คะแนน Macro F1 เฉลี่ยสูงสุดในการตรวจสอบตามเวลา
+กราฟจาก [fine_tune.py](fine_tune.py) แสดงชุดพารามิเตอร์ที่ได้คะแนน Macro F1 เฉลี่ยสูงสุดในการตรวจสอบตามเวลา
 
 ![คะแนนพารามิเตอร์จากการตรวจสอบตามเวลา](result_plot/05_top_params.png)
 
