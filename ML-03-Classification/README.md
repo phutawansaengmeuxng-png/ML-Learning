@@ -86,7 +86,7 @@ py -m venv .venv
 
 ดู [ตารางเปรียบเทียบ](result_csv/06_compare_models.csv) และ [กราฟเปรียบเทียบ](result_plot/06_compare_models.png) ผลรายคลาสอยู่ใน `result_csv/06_report_*.csv`
 
-## ตัวอย่างกราฟจากโค้ด
+## ตัวอย่างกราฟ
 
 กราฟต่อไปนี้สร้างจากข้อมูล UCI ในรอบทดลองนี้ด้วย Matplotlib รัน `python run_proj.py` เพื่อสร้างใหม่
 
