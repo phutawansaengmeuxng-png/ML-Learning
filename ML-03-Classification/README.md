@@ -114,7 +114,7 @@ py -m venv .venv
 
 ![คะแนนพารามิเตอร์จากการตรวจสอบตามเวลา](result_plot/05_top_params.png)
 
-## ข้อจำกัดและแหล่งอ้างอิง
+## แหล่งอ้างอิง
 
 - [UCI: Individual Household Electric Power Consumption](https://doi.org/10.24432/C58K54)
 - [Kaggle: Household Electric Power Consumption](https://www.kaggle.com/datasets/uciml/electric-power-consumption-data-set)
