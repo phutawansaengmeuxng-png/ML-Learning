@@ -5,7 +5,7 @@
 
 ข้อมูลมาจาก [Household Electric Power Consumption บน Kaggle](https://www.kaggle.com/datasets/uciml/electric-power-consumption-data-set) และ [UCI Machine Learning Repository](https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption) ซึ่งเก็บข้อมูลบ้านหนึ่งหลังในฝรั่งเศสทุก 1 นาที ระหว่างเดือนธันวาคม 2006 ถึงพฤศจิกายน 2010 มี 2,075,259 แถว
 
-ระดับ Low, Medium และ High สร้างจากค่ากำลังไฟฟ้าในชุดฝึก จึงใช้ศึกษาระดับการใช้ไฟฟ้าได้ ส่วนกิจกรรมของผู้ใช้งาน เช่น การทำอาหารหรือการอยู่บ้าน ต้องมีข้อมูลกำกับเพิ่มเติม
+ระดับ Low, Medium และ High สร้างจากค่ากำลังไฟฟ้าในชุดฝึก จึงใช้ศึกษาระดับการใช้ไฟฟ้าได้ ส่วนกิจกรรมของผู้ใช้งาน ต้องมีข้อมูลกำกับเพิ่มเติม
 
 ## ผังงาน
 
@@ -115,8 +115,6 @@ py -m venv .venv
 ![คะแนนพารามิเตอร์จากการตรวจสอบตามเวลา](result_plot/05_top_params.png)
 
 ## ข้อจำกัดและแหล่งอ้างอิง
-
-ผลนี้มาจากบ้านหนึ่งหลังในช่วงเวลาที่ระบุ การนำไปใช้กับครัวเรือนอื่นควรประเมินเพิ่มเติม ความสำคัญของคุณลักษณะสะท้อนการแบ่งข้อมูลของต้นไม้และไม่ยืนยันเหตุของพฤติกรรม
 
 - [UCI: Individual Household Electric Power Consumption](https://doi.org/10.24432/C58K54)
 - [Kaggle: Household Electric Power Consumption](https://www.kaggle.com/datasets/uciml/electric-power-consumption-data-set)
