@@ -1,0 +1,2 @@
+criterion,max_depth,min_samples_leaf,cv_macro_f1
+entropy,8,50,0.7017865742247816
