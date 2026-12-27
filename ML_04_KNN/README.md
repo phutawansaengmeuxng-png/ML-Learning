@@ -53,7 +53,7 @@ py -m venv .venv
 
 คำสั่ง `--download` ดาวน์โหลด CSV จากแหล่งชุดข้อมูลมาไว้ที่ `_data/single_home_electricity.csv` โปรแกรมจะสร้างตารางประเมินผลและกราฟใหม่ทุกครั้งที่รัน
 
-## Classification Performance
+## ประสิทธิภาพการจำแนกประเภท
 
 ทุกแถวประเมินบนช่วง test เดียวกัน 86 วัน ค่า Precision, Recall และ F1 เป็น macro average คะแนนอยู่ในช่วง 0–1:
 
