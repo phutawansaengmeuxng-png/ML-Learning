@@ -1,0 +1,10 @@
+split,class,count
+train,Low,86
+train,Medium,85
+train,High,85
+validation,Low,14
+validation,Medium,18
+validation,High,53
+test,Low,34
+test,Medium,19
+test,High,33

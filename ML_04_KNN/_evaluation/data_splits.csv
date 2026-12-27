@@ -1,0 +1,4 @@
+split,start_date,end_date,days
+train,2024-04-13,2024-12-24,256
+validation,2024-12-25,2025-03-19,85
+test,2025-03-20,2025-06-13,86

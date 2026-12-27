@@ -1,0 +1,2 @@
+selected_k,weights,test_accuracy_tuned,test_macro_f1_tuned,best_test_model
+21,uniform,0.5348837209302325,0.505016209843796,Tuned KNN

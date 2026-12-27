@@ -1,34 +1,19 @@
 {
-  "raw_minute_rows": 2075259,
-  "valid_minute_rows": 2049280,
-  "complete_daily_rows": 1417,
+  "source_rows": 434,
+  "missing_calendar_days": 0,
+  "usable_examples": 427,
+  "first_date": "2024-04-06",
+  "last_date": "2025-06-13",
   "examples": {
-    "train": 812,
-    "validation": 271,
-    "test": 271
+    "train": 256,
+    "validation": 85,
+    "test": 86
   },
-  "train_end_exclusive": "2009-04-02",
-  "validation_end_exclusive": "2010-01-26",
-  "test_start": "2010-01-26",
-  "daily_kwh_cutoffs": {
-    "low_max": 22.130177777777778,
-    "medium_max": 30.72381111111111
-  },
-  "class_counts": {
-    "train": {
-      "Low": 271,
-      "Medium": 270,
-      "High": 271
-    },
-    "validation": {
-      "Low": 100,
-      "Medium": 113,
-      "High": 58
-    },
-    "test": {
-      "Low": 93,
-      "Medium": 125,
-      "High": 53
-    }
+  "train_end_exclusive": "2024-12-25",
+  "validation_end_exclusive": "2025-03-20",
+  "test_start": "2025-03-20",
+  "class_cutoffs_kwh": {
+    "low_max": 1.42,
+    "medium_max": 2.049
   }
 }
