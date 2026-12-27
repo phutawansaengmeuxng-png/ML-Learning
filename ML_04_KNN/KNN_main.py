@@ -1,4 +1,4 @@
-"""Run preprocessing, KNN tuning, evaluation, and code-generated plots."""
+"""Run preprocessing, KNN tuning, evaluation."""
 import argparse
 
 import pandas as pd
