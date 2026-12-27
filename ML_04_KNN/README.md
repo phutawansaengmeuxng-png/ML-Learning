@@ -83,5 +83,5 @@ KNN ที่จูนแล้วทำคะแนนดีกว่า baseli
 - `class_distribution.csv` — จำนวน Low/Medium/High แยกตามชุดข้อมูล
 - `confusion_*.csv` และ `report_*.csv` — ตารางจำแนกถูก/ผิดและคะแนนรายคลาส
 - `experiment_summary.csv` — ค่า k ที่เลือกและผล test สรุป
-
-อ้างอิงชุดข้อมูล: [Single-home electricity dataset](https://huggingface.co/datasets/francisrafal/single-home-electricity). ดาวน์โหลดข้อมูลดิบแยกต่างหากและไม่เก็บ CSV ต้นฉบับไว้ใน GitHub
+## แหล่งอ้างอิง
+: [Single-home electricity dataset](https://huggingface.co/datasets/francisrafal/single-home-electricity). ดาวน์โหลดข้อมูลดิบแยกต่างหากและไม่เก็บ CSV ต้นฉบับไว้ใน GitHub
