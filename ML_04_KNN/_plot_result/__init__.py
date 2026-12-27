@@ -1,1 +1,0 @@
-"""Code-generated experiment figures."""
