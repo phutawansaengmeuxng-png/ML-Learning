@@ -28,7 +28,7 @@ ML_04_KNN/
 ├── _code/                 # โหลดข้อมูล เตรียมฟีเจอร์ และฝึก KNN
 ├── _data/                 # CSV ดิบ (ไม่นำขึ้น GitHub)
 ├── _evaluation/           # คะแนน รายงาน confusion matrix และตารางสรุป
-├── _plot_result/          # กราฟ PNG ที่สร้างด้วย Python
+├── _plot_result/          # กราฟ SVG ที่สร้างด้วย Python
 ├── _result/               # การจำแนกรายวันและโมเดลที่ฝึกแล้ว
 ├── KNN_main.py
 ├── requirements.txt
@@ -66,11 +66,11 @@ KNN ที่จูนแล้วทำคะแนนดีกว่า baseli
 
 ## กราฟจากโค้ด
 
-![การใช้ไฟรายวัน](_plot_result/1_daily_consumption.png)
+![การใช้ไฟรายวัน](_plot_result/1_daily_consumption.svg)
 
-![จำนวนวันในแต่ละคลาส](_plot_result/2_class_distribution.png)
+![จำนวนวันในแต่ละคลาส](_plot_result/2_class_distribution.svg)
 
-![เปรียบเทียบคะแนนโมเดล](_plot_result/3_model_comparison.png)
+![เปรียบเทียบคะแนนโมเดล](_plot_result/3_model_comparison.svg)
 
 ## ตารางประเมินผล
 
@@ -85,4 +85,3 @@ KNN ที่จูนแล้วทำคะแนนดีกว่า baseli
 - `experiment_summary.csv` — ค่า k ที่เลือกและผล test สรุป
 
 อ้างอิงชุดข้อมูล: [Single-home electricity dataset](https://huggingface.co/datasets/francisrafal/single-home-electricity). ดาวน์โหลดข้อมูลดิบแยกต่างหากและไม่เก็บ CSV ต้นฉบับไว้ใน GitHub
-
