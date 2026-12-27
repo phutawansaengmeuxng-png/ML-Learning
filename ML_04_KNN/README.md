@@ -1,8 +1,6 @@
-# Lab 4: K-Nearest Neighbors (KNN) กับข้อมูลการใช้ไฟฟ้า
+# ML-04-: K-Nearest Neighbors (KNN) กับข้อมูลการใช้ไฟฟ้า
 
 โครงงานนี้สาธิตการจำแนกระดับการใช้ไฟฟ้ารายวันด้วย K-Nearest Neighbors (KNN) โดยใช้ข้อมูลจาก [Kaggle: Electric Power Consumption](https://www.kaggle.com/datasets/uciml/electric-power-consumption-data-set) ซึ่งอ้างอิงชุดข้อมูล UCI [Individual household electric power consumption](https://archive.ics.uci.edu/dataset/235/individual+household+electric+power+consumption)
-
-> ข้อควรทราบ: ไฟล์ต้นฉบับมีค่าการใช้ไฟฟ้า แต่ไม่มีป้ายพฤติกรรมผู้ใช้ โครงงานจึงสร้างคลาส Low, Medium และ High จาก quantile ของข้อมูลช่วงฝึก ผลจำแนกอธิบายระดับการใช้ไฟฟ้าตามเกณฑ์นี้เท่านั้น ไม่ได้ยืนยันพฤติกรรมหรือเหตุผลการใช้ไฟฟ้าของบุคคล
 
 ## โครงสร้างโปรเจกต์
 
@@ -76,8 +74,6 @@ py -m venv .venv
 .\.venv\Scripts\python.exe KNN_main.py --download
 ```
 
-กราฟและตารางจะถูกสร้างใหม่จากข้อมูลและโค้ดเมื่อรัน ไม่ต้องสร้างภาพด้วยโปรแกรมวาดรูป
-
 ## ผลทดลองจากข้อมูลที่ใช้ใน Repository
 
 ชุดทดลองใช้การแบ่งข้อมูลตามเวลา และเลือก `k=21`, `weights=uniform` จาก validation ตาม Macro F1 ผลบน test:
@@ -88,9 +84,6 @@ py -m venv .venv
 | KNN (k=5) | 0.590 | 0.579 | 0.575 |
 | Tuned KNN (k=21) | 0.546 | 0.533 | 0.532 |
 
-ในชุดทดสอบนี้ baseline KNN `k=5` ให้คะแนนสูงกว่าโมเดลที่เลือกจาก validation จึงควรรายงานผลทั้งสองค่า ไม่ควรสรุปว่าการจูนเพิ่มประสิทธิภาพเสมอ ผลนี้เป็นการทดลองกับอนุกรมเวลาของครัวเรือนเดียวและคลาสที่สร้างจาก quantile ไม่ใช่ข้อสรุปทั่วไปเกี่ยวกับผู้ใช้ไฟฟ้า
-
-## กราฟที่สร้างจากโค้ด
 
 ### การใช้ไฟฟ้ารายวัน
 
