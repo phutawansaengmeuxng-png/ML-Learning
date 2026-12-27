@@ -1,4 +1,25 @@
-# ML-04: จำแนกระดับการใช้ไฟฟ้าด้วย KNN
+# Lab 4: จำแนกระดับการใช้ไฟฟ้าด้วย KNN
+
+โปรเจกต์นี้ใช้ข้อมูลการใช้ไฟรายวันช่วง **6 เมษายน 2024–13 มิถุนายน 2025** จากมิเตอร์ของบ้านหนึ่งหลังในเวียนนา ประเทศออสเตรีย ข้อมูลมี 434 วัน และบันทึกหน่วย kWh ต่อวัน แหล่งชุดข้อมูลระบุว่าได้มาจาก Wiener Netze smart meter portal และเผยแพร่ภายใต้ Apache-2.0 ([Dataset](https://huggingface.co/datasets/francisrafal/single-home-electricity))
+
+> คลาส Low, Medium, High ถูกสร้างจาก quantile ของค่าใช้ไฟในชุด train เพราะข้อมูลไม่มีป้ายพฤติกรรมผู้ใช้ ผลจึงบอกความสามารถในการจำแนกระดับใช้ไฟตามเกณฑ์ที่กำหนด ไม่ใช่การยืนยันพฤติกรรมจริง
+
+## Dataset and Experiment Setup
+
+| Setting | Value |
+| --- | --- |
+| Dataset download | [Single-home electricity dataset](https://huggingface.co/datasets/francisrafal/single-home-electricity) |
+| Data source | Smart meter portal readings from one household in Vienna, Austria |
+| Date range | 2024-04-06 to 2025-06-13 |
+| Input file | `_data/single_home_electricity.csv` (downloaded by the run command; not committed) |
+| Input columns | `Datum` (date), `Consumption_kWh` (daily use) |
+| Dataset size | 434 daily records; 0 missing calendar days |
+| Features | Previous day use, previous 7-day mean, weekday and month calendar features |
+| Classes | Low / Medium / High, based on 1/3 and 2/3 quantiles of training data |
+| Data split | Chronological: 60% train, 20% validation, 20% test (test has 86 days) |
+| Model | StandardScaler + KNN; baseline k=5, tuned k selected from validation |
+| Evaluation | Accuracy, macro precision, macro recall, macro F1, and confusion matrix |
+| Score range | Tables, CSV files and charts use scores from 0 to 1 |
 
 ## โครงสร้างไฟล์
 
@@ -32,15 +53,14 @@ py -m venv .venv
 
 คำสั่ง `--download` ดาวน์โหลด CSV จากแหล่งชุดข้อมูลมาไว้ที่ `_data/single_home_electricity.csv` โปรแกรมจะสร้างตารางประเมินผลและกราฟใหม่ทุกครั้งที่รัน
 
-## ผลทดลอง
+## Classification Performance
 
-ผลด้านล่างได้จากการรันโค้ดกับข้อมูล 2024–2025 ชุดนี้จริง:
+ทุกแถวประเมินบนช่วง test เดียวกัน 86 วัน ค่า Precision, Recall และ F1 เป็น macro average คะแนนอยู่ในช่วง 0–1:
 
-| โมเดล | Accuracy | Balanced Accuracy | Macro F1 |
-| --- | ---: | ---: | ---: |
-| Majority baseline | 0.384 | 0.333 | 0.185 |
-| KNN (k=5) | 0.500 | 0.449 | 0.441 |
-| Tuned KNN (k=21) | 0.535 | 0.503 | 0.505 |
+| KNN experiment | Selected K | Accuracy | Precision | Recall | F1 (macro) | Baseline accuracy | Baseline F1 (macro) |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| KNN baseline | 5 | 0.5000 | 0.4833 | 0.4492 | 0.4412 | 0.3837 | 0.1849 |
+| Tuned KNN | 21 | 0.5349 | 0.5189 | 0.5028 | 0.5050 | 0.3837 | 0.1849 |
 
 KNN ที่จูนแล้วทำคะแนนดีกว่า baseline ในช่วง test นี้ แต่เป็นข้อมูลบ้านเดียวและมีตัวอย่างไม่มาก จึงใช้เป็นการทดลองประกอบการเรียน ไม่ควรสรุปแทนบ้านหรือผู้ใช้ไฟทั่วไป
 
@@ -65,3 +85,4 @@ KNN ที่จูนแล้วทำคะแนนดีกว่า baseli
 - `experiment_summary.csv` — ค่า k ที่เลือกและผล test สรุป
 
 อ้างอิงชุดข้อมูล: [Single-home electricity dataset](https://huggingface.co/datasets/francisrafal/single-home-electricity). ดาวน์โหลดข้อมูลดิบแยกต่างหากและไม่เก็บ CSV ต้นฉบับไว้ใน GitHub
+
