@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.venv/
+_data/*
+!_data/README.md
+_result/*.joblib
